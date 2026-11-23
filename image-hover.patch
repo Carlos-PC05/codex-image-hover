@@ -82,10 +82,16 @@ index d0dde7f..a9c63f2 100644
      fn transcript_images_survive_unrelated_redraws_and_are_removed_for_overlays() {
          let dir = tempfile::tempdir().unwrap();
 diff --git i/codex-rs/tui/src/pets/image_protocol.rs w/codex-rs/tui/src/pets/image_protocol.rs
-index 38f387e..89a0f5f 100644
+index 38f387e..262afe1 100644
 --- i/codex-rs/tui/src/pets/image_protocol.rs
 +++ w/codex-rs/tui/src/pets/image_protocol.rs
-@@ -230,6 +230,7 @@ pub fn kitty_delete_image(image_id: u32) -> String {
+@@ -192,4 +192,5 @@ fn supports_kitty_graphics(info: &TerminalInfo) -> bool {
+         || terminal_field_contains(info.term_program.as_deref(), "kitty")
+         || terminal_field_contains(info.term_program.as_deref(), "ghostty")
+         || terminal_field_contains(info.term_program.as_deref(), "wezterm")
++        || info.term_program.as_deref() == Some("herdr")
+ }
+@@ -230,6 +231,7 @@ pub fn kitty_delete_image(image_id: u32) -> String {
  #[derive(Clone, Copy)]
  pub(crate) enum KittyPlacement {
      Cursor(u32),
@@ -93,7 +99,7 @@ index 38f387e..89a0f5f 100644
      Virtual(u32),
  }
  
-@@ -310,6 +311,7 @@ pub fn kitty_transmit_png_file_with_id(
+@@ -310,6 +312,7 @@ pub fn kitty_transmit_png_file_with_id(
  fn kitty_image_id_arg(placement: KittyPlacement) -> String {
      match placement {
          KittyPlacement::Cursor(id) => format!(",i={id}"),
@@ -101,6 +107,19 @@ index 38f387e..89a0f5f 100644
          KittyPlacement::Virtual(id) => format!(",i={id},U=1"),
      }
  }
+@@ -589,6 +592,12 @@ mod tests {
+                 Some("WezTerm"),
+                 Some("xterm-256color"),
+             ),
++            terminal_info_for_test(
++                TerminalName::Unknown,
++                /*multiplexer*/ None,
++                Some("herdr"),
++                /*term*/ None,
++            ),
+         ] {
+             assert_eq!(
+                 pet_image_support_for_terminal(&info),
 diff --git i/codex-rs/tui/src/transcript_image.rs w/codex-rs/tui/src/transcript_image.rs
 index 4a6d695..18c96ac 100644
 --- i/codex-rs/tui/src/transcript_image.rs

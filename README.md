@@ -4,7 +4,9 @@ A patch for the Codex CLI that enlarges a local image when you move the pointer 
 
 ## Install on Linux
 
-Use Ghostty or Kitty directly with Kitty graphics support. The first version targets the fullscreen CLI and local Codex sessions. The terminal must forward mouse motion. Terminal scrollback mode, tmux image passthrough, Sixel and remote image URLs are outside this version's scope.
+Use Ghostty or Kitty directly, or run inside a Herdr 0.9.5 pane with Kitty graphics enabled and a compatible outer terminal. The patch targets fullscreen, local Codex sessions. The terminal must forward mouse motion. Terminal scrollback mode, tmux image passthrough, Sixel and remote image URLs are outside this version's scope.
+
+If a pasted image shows only `[Image #1]`, check that you launched `codex-preview` and that the terminal can display Kitty graphics. Hover over the thumbnail above the draft.
 
 Install the official Codex CLI **0.170.0** first. The installer copies its two companion executables and builds the patched CLI. Set `CODEX_UPSTREAM_BIN_DIR` if the official executables are outside your command lookup path.
 
